@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kho Bài Giảng Điện Tử Hóa Học</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #162032;
+      --muted: #5a667a;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --grade11-bg: #e0f2fe;
+      --grade11-text: #0369a1;
+      --grade12-bg: #fef3c7;
+      --grade12-text: #b45309;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 40px 20px 36px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1rem;
+      max-width: 640px;
+    }
+
+    main {
+      padding: 28px 20px 60px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .count {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-11 { background: var(--grade11-bg); color: var(--grade11-text); }
+    .badge-12 { background: var(--grade12-bg); color: var(--grade12-text); }
+
+    .card h2 {
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Kho Bài Giảng Điện Tử Hóa Học</h1>
+      <p>Bài giảng trình chiếu HTML tương tác — mở trực tiếp trên trình duyệt hoặc tải về máy để dạy offline.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Lọc theo khối lớp">
+        <button class="tab-btn active" data-filter="all" type="button">Tất cả (4)</button>
+        <button class="tab-btn" data-filter="11" type="button">Hóa học 11 (2)</button>
+        <button class="tab-btn" data-filter="12" type="button">Hóa học 12 (2)</button>
+      </div>
+      <span class="count" id="visible-count">Đang hiển thị 4 bài giảng</span>
+    </div>
+
+    <section class="grid" id="lesson-grid">
+      <article class="card" data-grade="11">
+        <span class="badge badge-11">Hóa học 11</span>
+        <h2>Bài 16: Hydrocarbon không no</h2>
+        <p class="meta">Bài giảng trình chiếu tương tác — Alkene, Alkyne, danh pháp, đồng phân, tính chất hóa học.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="hoa-11/Bai16_HydrocarbonKhongNo_TrinhChieu.html" target="_blank" rel="noopener">Trình chiếu</a>
+          <a class="btn btn-secondary" href="hoa-11/Bai16_HydrocarbonKhongNo_TrinhChieu.html" download>Tải về</a>
+        </div>
+      </article>
+
+      <article class="card" data-grade="11">
+        <span class="badge badge-11">Hóa học 11</span>
+        <h2>Bài 17: Arene (Hydrocarbon thơm)</h2>
+        <p class="meta">Bài giảng trình chiếu lớp học — Cấu tạo benzene, danh pháp, phản ứng thế, ứng dụng.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="hoa-11/Bai17_Arene_TrinhChieu.html" target="_blank" rel="noopener">Trình chiếu</a>
+          <a class="btn btn-secondary" href="hoa-11/Bai17_Arene_TrinhChieu.html" download>Tải về</a>
+        </div>
+      </article>
+
+      <article class="card" data-grade="12">
+        <span class="badge badge-12">Hóa học 12</span>
+        <h2>Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại</h2>
+        <p class="meta">Bài giảng trình chiếu tương tác — Trạng thái tự nhiên, nhiệt luyện, thủy luyện, điện phân.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="hoa-12/Bai20_KimLoaiTrongTuNhien_TrinhChieu.html" target="_blank" rel="noopener">Trình chiếu</a>
+          <a class="btn btn-secondary" href="hoa-12/Bai20_KimLoaiTrongTuNhien_TrinhChieu.html" download>Tải về</a>
+        </div>
+      </article>
+
+      <article class="card" data-grade="12">
+        <span class="badge badge-12">Hóa học 12</span>
+        <h2>Bài 22: Sự ăn mòn kim loại</h2>
+        <p class="meta">Bài giảng trình chiếu tương tác (Kết nối tri thức) — Ăn mòn hóa học, ăn mòn điện hóa và biện pháp chống ăn mòn.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="hoa-12/Bai22_SuAnMonKimLoai_TrinhChieu.html" target="_blank" rel="noopener">Trình chiếu</a>
+          <a class="btn btn-secondary" href="hoa-12/Bai22_SuAnMonKimLoai_TrinhChieu.html" download>Tải về</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Lưu trữ và trình chiếu trực tuyến qua GitHub Pages
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.card');
+    const countEl = document.getElementById('visible-count');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let shown = 0;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.grade === filter;
+          card.style.display = match ? 'flex' : 'none';
+          if (match) shown++;
+        });
+        countEl.textContent = `Đang hiển thị ${shown} bài giảng`;
+      });
+    });
+  </script>
+</body>
+</html>
